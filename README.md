@@ -2,11 +2,13 @@
 
 **AurumCRM is a free alternative to Lion CRM, with better features and no licence key.** It is a WhatsApp CRM Chrome extension that runs locally on your own device: a sales pipeline, chatbot flow builder, AI replies, message templates, follow-ups, and lead management inside WhatsApp Web.
 
+[![Download AurumCRM ZIP](docs/download.svg)](https://github.com/shipwithankit/AurumCRM/releases/latest/download/AurumCRM.zip)
+
+Free, about 250 KB. Works in Brave, Chrome, and Edge (version 123 or newer). [How to install](#install)
+
 - **Free:** every feature is unlocked. No licence key, activation, login, or subscription.
 - **Local:** your contacts, notes, and deals stay in your browser. There is no server.
 - **AI with your own key:** Claude, OpenAI, Gemini, DeepSeek, or a local model.
-
-Works in Brave, Chrome, and Edge (version 123 or newer).
 
 > [!CAUTION]
 > **Do not use the bulk message feature.** Bulk or unsolicited messaging is against WhatsApp's terms, can get your number banned permanently, and may break anti-spam and privacy laws. Please read the [disclaimer](DISCLAIMER.md) before you install.
@@ -29,10 +31,10 @@ Works in Brave, Chrome, and Edge (version 123 or newer).
 
 ## Install
 
-1. Click **Code → Download ZIP** on this page and extract it to a folder you will keep, for example `Documents/AurumCRM`.
+1. **[Download AurumCRM.zip](https://github.com/shipwithankit/AurumCRM/releases/latest/download/AurumCRM.zip)**. Right-click it, choose **Extract All**, and pick a folder you will keep, such as Documents.
 2. Open `brave://extensions` (or `chrome://extensions`).
 3. Turn on **Developer mode** (top right).
-4. Click **Load unpacked** and choose the extracted folder, the one that contains `manifest.json`.
+4. Click **Load unpacked** and choose the **AurumCRM** folder, the one that contains `manifest.json`.
 5. Open [web.whatsapp.com](https://web.whatsapp.com) and log in. The tab bar appears on top and the panel on the right.
 
 Turn off any other WhatsApp CRM extension first, because two of them on the same page will clash.
@@ -73,7 +75,7 @@ You pay the AI provider directly. Keys stay in your browser and are left out of 
 Open **Local API**, create a token, then run `node tools/local-api.mjs <token>`. Other programs on your computer can then send messages. It listens only on `127.0.0.1`.
 
 ### Update
-Back up first (**Settings → Download backup**), replace the files in the same folder, then click reload on the extensions page and refresh WhatsApp Web.
+Back up first (**Settings → Download backup**), [download the new ZIP](https://github.com/shipwithankit/AurumCRM/releases/latest/download/AurumCRM.zip), replace the files in the same folder, then click reload on the extensions page and refresh WhatsApp Web.
 
 ## Why choose AurumCRM as a Lion CRM alternative
 
