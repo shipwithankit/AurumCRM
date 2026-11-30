@@ -135,6 +135,10 @@ No, unless you turn on a feature that sends it, such as AI or webhooks. See [Pri
 **Which browsers does it support?**
 Brave, Chrome, and Edge on a computer. It does not run on phones.
 
+## Licence
+
+All rights reserved. You may download and use AurumCRM for your own work at no cost. Copying, modifying, redistributing, or selling it needs written permission. See [LICENSE](LICENSE).
+
 ## Third-party code
 
 [WA-JS](https://github.com/wppconnect-team/wa-js) 4.8.5 by the WPPConnect Team, Apache License 2.0, unmodified, in `vendor/`. See [`vendor/WA-JS-LICENSE.txt`](vendor/WA-JS-LICENSE.txt).
