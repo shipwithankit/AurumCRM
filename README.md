@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/logo-dark.png">
+  <img src="docs/logo-light.png" alt="AurumCRM logo" width="360">
+</picture>
+
 # AurumCRM: free WhatsApp CRM extension and Lion CRM alternative
 
 **AurumCRM is a free alternative to Lion CRM, with better features and no licence key.** It is a WhatsApp CRM Chrome extension that runs locally on your own device: a sales pipeline, chatbot flow builder, AI replies, message templates, follow-ups, and lead management inside WhatsApp Web.
