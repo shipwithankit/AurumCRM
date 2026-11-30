@@ -1,0 +1,19 @@
+/* Makes room inside WhatsApp Web for the tab bar and side panel. */
+html.wpcrm-on #app {
+  position: fixed !important; top: 46px !important; left: 0 !important; bottom: 0 !important;
+  right: var(--wpcrm-w, 0px) !important; width: auto !important; height: auto !important;
+}
+html.wpcrm-on #app > div { max-width: 100% !important; }
+#wpcrm-host { position: fixed; inset: 0; z-index: 2147483000; pointer-events: none; }
+
+/* Privacy blur: hover any item to reveal just that one. */
+html.wpcrm-names #pane-side span[title], html.wpcrm-names #main header span[dir="auto"] { filter: blur(6px); }
+html.wpcrm-previews #pane-side [role="gridcell"] + div span[title], html.wpcrm-previews #pane-side span[title] ~ span { filter: blur(6px); }
+html.wpcrm-previews #pane-side [data-testid="cell-frame-secondary"] { filter: blur(6px); }
+html.wpcrm-photos #pane-side img, html.wpcrm-photos #main header img, html.wpcrm-photos #main [role="row"] img { filter: blur(9px); }
+html.wpcrm-messages #main .message-in .copyable-text, html.wpcrm-messages #main .message-out .copyable-text,
+html.wpcrm-messages #main [role="row"] .copyable-text { filter: blur(7px); }
+html[class*="wpcrm-"] #pane-side [role="listitem"]:hover *, html[class*="wpcrm-"] #pane-side [role="row"]:hover *,
+html[class*="wpcrm-"] #main header:hover *, html[class*="wpcrm-"] #main [role="row"]:hover * { filter: none !important; }
+html.wpcrm-chat #main { filter: blur(14px); }
+html.wpcrm-chat #main:has(footer:focus-within), html.wpcrm-chat #main:hover { filter: none; }

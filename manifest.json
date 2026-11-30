@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "AurumCRM",
+  "version": "3.1.2",
+  "description": "CRM, chatbot flows, AI, bulk messages and templates for WhatsApp Web. No login or licence; your data stays in this browser.",
+  "minimum_chrome_version": "123",
+  "permissions": ["storage", "unlimitedStorage", "alarms", "notifications"],
+  "host_permissions": [
+    "https://web.whatsapp.com/*", "https://api.anthropic.com/*", "https://api.openai.com/*", "https://generativelanguage.googleapis.com/*", "https://api.deepseek.com/*",
+    "http://127.0.0.1/*", "http://localhost/*"
+  ],
+  "optional_host_permissions": ["https://*/*"],
+  "background": { "service_worker": "src/background.js" },
+  "action": { "default_title": "Open AurumCRM", "default_icon": "icons/icon.png" },
+  "icons": { "128": "icons/icon.png" },
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https: http://127.0.0.1:* http://localhost:*; media-src 'self' data: blob:"
+  },
+  "content_scripts": [
+    { "matches": ["https://web.whatsapp.com/*"], "js": ["src/wa-config.js"], "world": "MAIN", "run_at": "document_start" },
+    { "matches": ["https://web.whatsapp.com/*"], "js": ["vendor/wppconnect-wa.js", "src/bridge.js"], "world": "MAIN", "run_at": "document_idle" },
+    { "matches": ["https://web.whatsapp.com/*"], "js": ["src/lib.js", "src/content.js"], "css": ["src/page.css"], "run_at": "document_idle" },
+    { "matches": ["https://www.google.com/maps/*", "https://www.google.co.in/maps/*"], "js": ["src/lib.js", "src/maps.js"], "run_at": "document_idle" }
+  ]
+}

@@ -1,0 +1,670 @@
+{
+ "app": "wp-crm-flow",
+ "flow": {
+  "id": "website-enquiry",
+  "name": "Website enquiry",
+  "enabled": false,
+  "trigger": {
+   "match": "contains",
+   "words": [
+    "website",
+    "websites",
+    "web site",
+    "site",
+    "landing page",
+    "web design",
+    "website banwani",
+    "website banana",
+    "online store",
+    "ecommerce"
+   ]
+  },
+  "nodes": [
+   {
+    "id": "n1",
+    "type": "start",
+    "x": 40,
+    "y": 260,
+    "data": {}
+   },
+   {
+    "id": "n2",
+    "type": "condition",
+    "x": 300,
+    "y": 260,
+    "data": {
+     "what": "tag",
+     "value": "Client"
+    }
+   },
+   {
+    "id": "n3",
+    "type": "handoff",
+    "x": 300,
+    "y": 520,
+    "data": {
+     "note": "A client wrote about a website",
+     "minutes": 720
+    }
+   },
+   {
+    "id": "n4",
+    "type": "condition",
+    "x": 560,
+    "y": 260,
+    "data": {
+     "what": "tag",
+     "value": "Website lead"
+    }
+   },
+   {
+    "id": "n5",
+    "type": "handoff",
+    "x": 560,
+    "y": 520,
+    "data": {
+     "note": "A website lead messaged again",
+     "minutes": 720
+    }
+   },
+   {
+    "id": "n6",
+    "type": "message",
+    "x": 820,
+    "y": 260,
+    "data": {
+     "msgs": [
+      {
+       "type": "text",
+       "text": "{greeting}! 🙏 {Thanks for contacting|Message karne ke liye thank you}.\n\nWebsite ke liye kuch quick questions hain, phir hamari team aapse baat karenge."
+      }
+     ]
+    }
+   },
+   {
+    "id": "n7",
+    "type": "condition",
+    "x": 1080,
+    "y": 260,
+    "data": {
+     "what": "saved"
+    }
+   },
+   {
+    "id": "n8",
+    "type": "ask",
+    "x": 1340,
+    "y": 140,
+    "data": {
+     "text": "Aapka naam kya hai?",
+     "asName": true,
+     "retry": "Please apna naam bhejiye 🙂",
+     "timeout": 1440
+    }
+   },
+   {
+    "id": "n9",
+    "type": "ask",
+    "x": 1600,
+    "y": 260,
+    "data": {
+     "text": "Nice, {first_name}! 😊 Aapka business kya hai, aur kis city mein hai?",
+     "save": "business",
+     "field": "business",
+     "timeout": 1440
+    }
+   },
+   {
+    "id": "n10",
+    "type": "menu",
+    "x": 1860,
+    "y": 260,
+    "data": {
+     "text": "Aapko kya chahiye?",
+     "options": [
+      "New website",
+      "Redesign my website",
+      "Landing page",
+      "Online store",
+      "Talk to our team"
+     ],
+     "save": "need",
+     "retry": "Please sirf number bhejiye, jaise 1 ya 2 🙂",
+     "timeout": 1440
+    }
+   },
+   {
+    "id": "n11",
+    "type": "ask",
+    "x": 2140,
+    "y": 60,
+    "data": {
+     "text": "Aapki current website ka link bhejiye 🔗",
+     "save": "old_site",
+     "timeout": 1440
+    }
+   },
+   {
+    "id": "n12",
+    "type": "contact",
+    "x": 2420,
+    "y": 60,
+    "data": {
+     "addTag": "Website lead",
+     "stage": "contacted",
+     "note": "Needs: {need}. Current site: {old_site}"
+    }
+   },
+   {
+    "id": "n13",
+    "type": "contact",
+    "x": 2140,
+    "y": 300,
+    "data": {
+     "addTag": "Website lead",
+     "stage": "contacted",
+     "note": "Needs: {need}"
+    }
+   },
+   {
+    "id": "n14",
+    "type": "contact",
+    "x": 2140,
+    "y": 520,
+    "data": {
+     "addTag": "Website lead",
+     "stage": "contacted",
+     "note": "Needs: {need}"
+    }
+   },
+   {
+    "id": "n15",
+    "type": "menu",
+    "x": 2700,
+    "y": 160,
+    "data": {
+     "text": "Website mein lagbhag kitne pages chahiye?",
+     "options": [
+      "1 page",
+      "2 to 5 pages",
+      "6 to 10 pages",
+      "More than 10 pages",
+      "Not sure"
+     ],
+     "save": "pages",
+     "retry": "Please sirf number bhejiye, jaise 1 ya 2 🙂",
+     "timeout": 1440
+    }
+   },
+   {
+    "id": "n16",
+    "type": "contact",
+    "x": 2980,
+    "y": 160,
+    "data": {
+     "note": "Pages: {pages}"
+    }
+   },
+   {
+    "id": "n17",
+    "type": "menu",
+    "x": 3240,
+    "y": 300,
+    "data": {
+     "text": "Aapka approx budget kya hai?",
+     "options": [
+      "Under ₹10,000",
+      "₹10,000 to ₹20,000",
+      "₹20,000 to ₹40,000",
+      "Above ₹40,000",
+      "Not sure"
+     ],
+     "save": "budget",
+     "retry": "Please sirf number bhejiye, jaise 1 ya 2 🙂",
+     "timeout": 1440
+    }
+   },
+   {
+    "id": "n18",
+    "type": "contact",
+    "x": 3520,
+    "y": 40,
+    "data": {
+     "deal": "8000"
+    }
+   },
+   {
+    "id": "n19",
+    "type": "contact",
+    "x": 3520,
+    "y": 180,
+    "data": {
+     "deal": "15000"
+    }
+   },
+   {
+    "id": "n20",
+    "type": "contact",
+    "x": 3520,
+    "y": 320,
+    "data": {
+     "deal": "30000"
+    }
+   },
+   {
+    "id": "n21",
+    "type": "contact",
+    "x": 3520,
+    "y": 460,
+    "data": {
+     "deal": "50000",
+     "addTag": "Hot"
+    }
+   },
+   {
+    "id": "n22",
+    "type": "menu",
+    "x": 3800,
+    "y": 300,
+    "data": {
+     "text": "Website kab tak chahiye?",
+     "options": [
+      "This week",
+      "Within 2 weeks",
+      "Within 1 month",
+      "Just exploring"
+     ],
+     "save": "deadline",
+     "retry": "Please sirf number bhejiye, jaise 1 ya 2 🙂",
+     "timeout": 1440
+    }
+   },
+   {
+    "id": "n23",
+    "type": "contact",
+    "x": 4080,
+    "y": 140,
+    "data": {
+     "addTag": "Hot"
+    }
+   },
+   {
+    "id": "n24",
+    "type": "contact",
+    "x": 4340,
+    "y": 300,
+    "data": {
+     "stage": "interested",
+     "addTag": "Website lead",
+     "note": "WEBSITE ENQUIRY\nBusiness: {business}\nNeed: {need}\nBudget: {budget}\nDeadline: {deadline}"
+    }
+   },
+   {
+    "id": "n25",
+    "type": "hours",
+    "x": 4600,
+    "y": 300,
+    "data": {
+     "start": 10,
+     "end": 19,
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   },
+   {
+    "id": "n26",
+    "type": "message",
+    "x": 4860,
+    "y": 180,
+    "data": {
+     "msgs": [
+      {
+       "type": "text",
+       "text": "Perfect {first_name}! ✅ Aapki details mil gayi:\n\n• Need: {need}\n• Budget: {budget}\n• Deadline: {deadline}\n\nhamari team aaj hi aapko yahin message karegi."
+      }
+     ]
+    }
+   },
+   {
+    "id": "n27",
+    "type": "message",
+    "x": 4860,
+    "y": 460,
+    "data": {
+     "msgs": [
+      {
+       "type": "text",
+       "text": "Perfect {first_name}! ✅ Aapki details mil gayi:\n\n• Need: {need}\n• Budget: {budget}\n• Deadline: {deadline}\n\nAbhi office band hai, hamari team agle working day mein aapko message karegi."
+      }
+     ]
+    }
+   },
+   {
+    "id": "n28",
+    "type": "handoff",
+    "x": 5120,
+    "y": 300,
+    "data": {
+     "note": "New website lead. Details are in the notes.",
+     "minutes": 720
+    }
+   },
+   {
+    "id": "n29",
+    "type": "message",
+    "x": 2140,
+    "y": 740,
+    "data": {
+     "msgs": [
+      {
+       "type": "text",
+       "text": "Sure {first_name}! hamari team aapko yahin jaldi reply karegi 🙂"
+      }
+     ]
+    }
+   },
+   {
+    "id": "n30",
+    "type": "handoff",
+    "x": 2420,
+    "y": 740,
+    "data": {
+     "note": "Wants to talk about a website",
+     "minutes": 720
+    }
+   },
+   {
+    "id": "n31",
+    "type": "contact",
+    "x": 2700,
+    "y": 900,
+    "data": {
+     "addTag": "Website incomplete",
+     "note": "Did not finish the website questions"
+    }
+   },
+   {
+    "id": "n32",
+    "type": "end",
+    "x": 2960,
+    "y": 900,
+    "data": {}
+   }
+  ],
+  "edges": [
+   {
+    "from": "n1",
+    "port": "out",
+    "to": "n2"
+   },
+   {
+    "from": "n2",
+    "port": "yes",
+    "to": "n3"
+   },
+   {
+    "from": "n2",
+    "port": "no",
+    "to": "n4"
+   },
+   {
+    "from": "n4",
+    "port": "yes",
+    "to": "n5"
+   },
+   {
+    "from": "n4",
+    "port": "no",
+    "to": "n6"
+   },
+   {
+    "from": "n6",
+    "port": "out",
+    "to": "n7"
+   },
+   {
+    "from": "n7",
+    "port": "yes",
+    "to": "n9"
+   },
+   {
+    "from": "n7",
+    "port": "no",
+    "to": "n8"
+   },
+   {
+    "from": "n8",
+    "port": "out",
+    "to": "n9"
+   },
+   {
+    "from": "n9",
+    "port": "out",
+    "to": "n10"
+   },
+   {
+    "from": "n10",
+    "port": "o0",
+    "to": "n13"
+   },
+   {
+    "from": "n10",
+    "port": "o1",
+    "to": "n11"
+   },
+   {
+    "from": "n10",
+    "port": "o2",
+    "to": "n14"
+   },
+   {
+    "from": "n10",
+    "port": "o3",
+    "to": "n13"
+   },
+   {
+    "from": "n10",
+    "port": "o4",
+    "to": "n29"
+   },
+   {
+    "from": "n11",
+    "port": "out",
+    "to": "n12"
+   },
+   {
+    "from": "n12",
+    "port": "out",
+    "to": "n15"
+   },
+   {
+    "from": "n13",
+    "port": "out",
+    "to": "n15"
+   },
+   {
+    "from": "n14",
+    "port": "out",
+    "to": "n17"
+   },
+   {
+    "from": "n15",
+    "port": "o0",
+    "to": "n16"
+   },
+   {
+    "from": "n15",
+    "port": "o1",
+    "to": "n16"
+   },
+   {
+    "from": "n15",
+    "port": "o2",
+    "to": "n16"
+   },
+   {
+    "from": "n15",
+    "port": "o3",
+    "to": "n16"
+   },
+   {
+    "from": "n15",
+    "port": "o4",
+    "to": "n16"
+   },
+   {
+    "from": "n16",
+    "port": "out",
+    "to": "n17"
+   },
+   {
+    "from": "n17",
+    "port": "o0",
+    "to": "n18"
+   },
+   {
+    "from": "n17",
+    "port": "o1",
+    "to": "n19"
+   },
+   {
+    "from": "n17",
+    "port": "o2",
+    "to": "n20"
+   },
+   {
+    "from": "n17",
+    "port": "o3",
+    "to": "n21"
+   },
+   {
+    "from": "n17",
+    "port": "o4",
+    "to": "n22"
+   },
+   {
+    "from": "n18",
+    "port": "out",
+    "to": "n22"
+   },
+   {
+    "from": "n19",
+    "port": "out",
+    "to": "n22"
+   },
+   {
+    "from": "n20",
+    "port": "out",
+    "to": "n22"
+   },
+   {
+    "from": "n21",
+    "port": "out",
+    "to": "n22"
+   },
+   {
+    "from": "n22",
+    "port": "o0",
+    "to": "n23"
+   },
+   {
+    "from": "n22",
+    "port": "o1",
+    "to": "n24"
+   },
+   {
+    "from": "n22",
+    "port": "o2",
+    "to": "n24"
+   },
+   {
+    "from": "n22",
+    "port": "o3",
+    "to": "n24"
+   },
+   {
+    "from": "n23",
+    "port": "out",
+    "to": "n24"
+   },
+   {
+    "from": "n24",
+    "port": "out",
+    "to": "n25"
+   },
+   {
+    "from": "n25",
+    "port": "open",
+    "to": "n26"
+   },
+   {
+    "from": "n25",
+    "port": "closed",
+    "to": "n27"
+   },
+   {
+    "from": "n26",
+    "port": "out",
+    "to": "n28"
+   },
+   {
+    "from": "n27",
+    "port": "out",
+    "to": "n28"
+   },
+   {
+    "from": "n29",
+    "port": "out",
+    "to": "n30"
+   },
+   {
+    "from": "n31",
+    "port": "out",
+    "to": "n32"
+   },
+   {
+    "from": "n8",
+    "port": "timeout",
+    "to": "n31"
+   },
+   {
+    "from": "n9",
+    "port": "timeout",
+    "to": "n31"
+   },
+   {
+    "from": "n10",
+    "port": "timeout",
+    "to": "n31"
+   },
+   {
+    "from": "n11",
+    "port": "timeout",
+    "to": "n31"
+   },
+   {
+    "from": "n15",
+    "port": "timeout",
+    "to": "n31"
+   },
+   {
+    "from": "n17",
+    "port": "timeout",
+    "to": "n31"
+   },
+   {
+    "from": "n22",
+    "port": "timeout",
+    "to": "n31"
+   }
+  ],
+  "createdAt": 1796045358590
+ },
+ "files": {}
+}
